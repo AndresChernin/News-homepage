@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" >
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    
+    
+    <link rel="stylesheet" href="styles-for-main-container-new.css">
+    <link rel="stylesheet" href="styles-for-new-component.css">
+    <link rel="stylesheet" href="styles-for-bright-future-component.css">
+    <link rel="stylesheet" href="styles-for-img-web-component.css"> 
+    <link rel="stylesheet" href="styles-for-header-component.css"> 
+    <link rel="stylesheet" href="styles-for-lower-component.css"> 
+  <link rel="stylesheet" href="./assets/images/image-retro-pcs.jpg">
+   <link href=
+    "https://fonts.googleapis.com/css2?family=Karla:wght@200;300;400;500;700,800&display=swap" 
+    rel="stylesheet">
+    <link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+  rel="stylesheet"
+>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    
+  </head>
+  <body>
+    
+    <div id="root"></div>
+    
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    
+    
+<script src="HeaderComponent.jsx" type="text/babel"></script>
+<script src="HeaderComponent2.jsx" type="text/babel"></script>
+<script src="ImgWebComponent.jsx" type="text/babel"></script>
+<script src="BrightFutureComponent.jsx" type="text/babel"></script>
+<script src="NewComponent.jsx" type="text/babel"></script>
+
+
+<script src="NameSection.jsx" type="text/babel"></script>
+<script src="LowerComponent.jsx" type="text/babel"></script>
+<script src="LowerSection.jsx" type="text/babel"></script>
+<script src="data.js" type="text/babel"></script>     
+    <script type="text/babel">
+      
+
+
+       function App()
+       {
+        const [showMenuIcon, setShowMenuIcon]=React.useState(true);
+        function handleMenuIconClick(){
+          setShowMenuIcon(!showMenuIcon);
+        }
+        
+     return(
+          
+          <main className={`main-container ${
+                   !showMenuIcon? "menu-open" : ""}`} >
+          
+          <div className="main-container-inner-part">
+             <HeaderComponent2
+             logoImg="./assets/images/logo.svg" 
+             iconMenuImg="./assets/images/icon-menu.svg"
+             iconMenuCloseImg="./assets/images/icon-menu-close.svg"
+             showMenuIcon={showMenuIcon}
+             handleButtonClick={handleMenuIconClick}/>
+
+             <ImgWebComponent />
+             <BrightFutureComponent />
+             <NewComponent />
+             <LowerSection 
+             data={data}
+             />
+           </div>
+          </main>
+         )      
+         
+       }
+      const container = document.querySelector('#root');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
